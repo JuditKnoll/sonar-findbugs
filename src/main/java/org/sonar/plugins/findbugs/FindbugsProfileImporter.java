@@ -30,7 +30,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.sonar.api.ExtensionPoint;
-import org.sonar.api.batch.ScannerSide;
 import org.sonar.api.rule.Severity;
 import org.sonar.api.rules.Rule;
 import org.sonar.api.rules.RuleFinder;
@@ -48,7 +47,6 @@ import org.sonar.plugins.findbugs.xml.FindBugsFilter;
 
 import com.thoughtworks.xstream.XStream;
 
-@ScannerSide
 @ServerSide
 @ExtensionPoint
 public class FindbugsProfileImporter {
@@ -159,13 +157,13 @@ public class FindbugsProfileImporter {
 
   private List<Rule> rules() {
     List<Rule> rules = new ArrayList<>();
-    
+
     rules.addAll(ruleFinder.findAll(RuleQuery.create().withRepositoryKey(FindbugsRulesDefinition.REPOSITORY_KEY)));
     rules.addAll(ruleFinder.findAll(RuleQuery.create().withRepositoryKey(FbContribRulesDefinition.REPOSITORY_KEY)));
     rules.addAll(ruleFinder.findAll(RuleQuery.create().withRepositoryKey(FindSecurityBugsRulesDefinition.REPOSITORY_KEY)));
     rules.addAll(ruleFinder.findAll(RuleQuery.create().withRepositoryKey(FindSecurityBugsJspRulesDefinition.REPOSITORY_KEY)));
     rules.addAll(ruleFinder.findAll(RuleQuery.create().withRepositoryKey(FindSecurityBugsScalaRulesDefinition.REPOSITORY_KEY)));
-    
+
     return rules;
   }
 
