@@ -30,6 +30,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.sonar.api.ExtensionPoint;
+import org.sonar.api.scanner.ScannerSide;
 import org.sonar.api.rule.Severity;
 import org.sonar.api.rules.Rule;
 import org.sonar.api.rules.RuleFinder;
@@ -47,6 +48,7 @@ import org.sonar.plugins.findbugs.xml.FindBugsFilter;
 
 import com.thoughtworks.xstream.XStream;
 
+@ScannerSide
 @ServerSide
 @ExtensionPoint
 public class FindbugsProfileImporter {
